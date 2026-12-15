@@ -72,7 +72,7 @@
 <body class="font-sans text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
 <div class="max-w-md mx-auto min-h-[max(884px,100dvh)] bg-[#f3f9f8] shadow-2xl relative flex flex-col">
 <!-- BEGIN: Page Header -->
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-teal-100/60 px-3 py-2.5" data-purpose="products-header">
+<header class="relative z-40 bg-white/95 backdrop-blur-md border-b border-teal-100/60 px-3 py-2.5" data-purpose="products-header">
 <div class="flex items-center gap-2">
 <a aria-label="Back to Discover" class="w-9 h-9 rounded-full hover:bg-slate-100 active:scale-90 flex items-center justify-center text-slate-700 transition" href="index.html">
 <span class="material-symbols-outlined text-[22px]">arrow_back</span>
@@ -121,7 +121,7 @@
 <div class="flex-1 min-w-0">
 <div class="flex items-center gap-1.5">
 <h2 class="text-[13px] font-extrabold text-slate-900 leading-tight" id="spot-title">Why we're suggesting this</h2>
-<span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-full" id="spot-score"></span>
+<span class="whitespace-nowrap flex-shrink-0 text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-full" id="spot-score"></span>
 </div>
 <p class="text-[10.5px] text-slate-500 truncate mt-0.5" id="spot-name"></p>
 </div>
@@ -331,18 +331,44 @@
     return [...grid.querySelectorAll('[data-pid]')].find(el => PRODUCTS[el.dataset.pid].why);
   }
 
-  function placeTip(card) {
+  const NAV_H = 64, GAP = 14, EDGE = 10;
+
+  function sizeTip() {
     const box = grid.getBoundingClientRect();
-    const r = card.getBoundingClientRect();
-    const navH = 64, gap = 14;
     tip.style.left = box.left + 'px';
     tip.style.width = box.width + 'px';
+    return box;
+  }
+
+  // Put the callout above or below the card, whichever has room. On short screens,
+  // drop the last reasons one by one until the card and the callout both fit.
+  function placeTip(card) {
+    const box = sizeTip();
+    const items = [...tip.querySelectorAll('#spot-reasons li')];
+    items.forEach(li => li.classList.remove('hidden'));
+    const r = card.getBoundingClientRect();
+    const roomBelow = window.innerHeight - NAV_H - EDGE - r.bottom - GAP;
+    const roomAbove = r.top - EDGE - GAP;
+    let shown = items.length, side = null;
+    for (;;) {
+      const h = tip.offsetHeight;
+      side = h <= roomBelow ? 'below' : h <= roomAbove ? 'above' : null;
+      if (side || shown <= 1) break;
+      items[--shown].classList.add('hidden');
+    }
+    side = side || (roomBelow >= roomAbove ? 'below' : 'above');
     const h = tip.offsetHeight;
-    const below = window.innerHeight - navH - r.bottom >= h + gap;
-    tip.style.top = (below ? r.bottom + gap : Math.max(8, r.top - h - gap)) + 'px';
+    tip.style.top = (side === 'below' ? r.bottom + GAP : Math.max(EDGE, r.top - GAP - h)) + 'px';
     arrow.style.left = (r.left + r.width / 2 - box.left - 7) + 'px';
-    arrow.style.top = below ? '-6px' : '';
-    arrow.style.bottom = below ? '' : '-6px';
+    arrow.style.top = side === 'below' ? '-6px' : '';
+    arrow.style.bottom = side === 'below' ? '' : '-6px';
+  }
+
+  function afterScroll(cb) {
+    let done = false;
+    const finish = () => { if (done) return; done = true; window.removeEventListener('scrollend', finish); cb(); };
+    window.addEventListener('scrollend', finish);
+    setTimeout(finish, 700);
   }
 
   function openSpotlight(card) {
@@ -355,8 +381,16 @@
          <span class="w-6 h-6 flex-shrink-0 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center"><span class="material-symbols-outlined text-[14px]">${r.icon}</span></span>
          <span class="leading-snug">${esc(r.text)}</span></li>`).join('');
 
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => {
+    // Scroll so the card and the callout below it sit together in the visible area.
+    sizeTip();
+    const cardH = card.offsetHeight, tipH = tip.offsetHeight;
+    const avail = window.innerHeight - NAV_H - EDGE * 2;
+    const total = cardH + GAP + tipH;
+    const cardTopOnScreen = total <= avail ? EDGE + (avail - total) / 2 : EDGE;
+    const cardTopOnPage = card.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: Math.max(0, cardTopOnPage - cardTopOnScreen), behavior: 'smooth' });
+
+    afterScroll(() => {
       if (spotCard !== card) return;
       document.documentElement.style.overflow = 'hidden';
       card.classList.add(...HIGHLIGHT);
@@ -364,7 +398,7 @@
       overlay.classList.remove('opacity-0', 'pointer-events-none');
       tip.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
       document.getElementById('spot-ok').focus({ preventScroll: true });
-    }, 450);
+    });
   }
 
   function closeSpotlight() {

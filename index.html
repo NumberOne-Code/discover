@@ -73,7 +73,7 @@
 <!-- Mobile Screen Container Constraint -->
 <div class="max-w-md mx-auto min-h-[max(884px,100dvh)] bg-[#f3f9f8] shadow-2xl relative flex flex-col">
 <!-- BEGIN: TopAppHeader (Identical to Feed Screen) -->
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-teal-100/60 px-4 py-2.5 transition-all" data-purpose="primary-header">
+<header class="relative z-40 bg-white/95 backdrop-blur-md border-b border-teal-100/60 px-4 py-2.5 transition-all" data-purpose="primary-header">
 <div class="flex items-center justify-between gap-3">
 <!-- User Profile Pill -->
 <div class="flex items-center gap-2.5 min-w-0">
@@ -1009,8 +1009,7 @@
     const target = document.querySelector(`[data-purpose="${tile.dataset.jump}"]`);
     if (!target) return;
     e.preventDefault();
-    const header = document.querySelector('[data-purpose="primary-header"]');
-    const offset = (header ? header.offsetHeight : 0) + 12;
+    const offset = 12;
     window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
     target.classList.add('ring-2', 'ring-teal-400', 'ring-offset-2', 'ring-offset-[#f3f9f8]', 'transition-shadow');
     setTimeout(() => target.classList.remove('ring-2', 'ring-teal-400', 'ring-offset-2', 'ring-offset-[#f3f9f8]'), 1600);
