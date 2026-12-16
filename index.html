@@ -62,6 +62,23 @@
       -webkit-tap-highlight-color: transparent;
       background-color: #f1f8f7;
     }
+    /* Category toggle: 4 dots (grid hint) that fold into an X when open */
+    .grid-peek { position: relative; width: 34px; height: 34px; border-radius: 11px; border: 0; background: #e6f4f2; transition: transform .15s, border-radius .3s, background-color .3s; }
+    .grid-peek:active { transform: scale(.9); }
+    .grid-peek i { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 2px; background: #00877a; transition: all .35s cubic-bezier(.5,1.5,.4,1); }
+    .grid-peek i:nth-child(1) { transform: translate(-4px,-4px); }
+    .grid-peek i:nth-child(2) { transform: translate(4px,-4px); }
+    .grid-peek i:nth-child(3) { transform: translate(-4px,4px); }
+    .grid-peek i:nth-child(4) { transform: translate(4px,4px); }
+    .grid-peek[aria-expanded="false"]:hover i:nth-child(1) { transform: translate(-5px,-5px); }
+    .grid-peek[aria-expanded="false"]:hover i:nth-child(2) { transform: translate(5px,-5px); }
+    .grid-peek[aria-expanded="false"]:hover i:nth-child(3) { transform: translate(-5px,5px); }
+    .grid-peek[aria-expanded="false"]:hover i:nth-child(4) { transform: translate(5px,5px); }
+    .grid-peek[aria-expanded="true"] { border-radius: 50%; background: #00877a; }
+    .grid-peek[aria-expanded="true"] i { background: #fff; width: 14px; height: 2px; margin: -1px -7px; }
+    .grid-peek[aria-expanded="true"] i:nth-child(1), .grid-peek[aria-expanded="true"] i:nth-child(4) { transform: rotate(45deg); }
+    .grid-peek[aria-expanded="true"] i:nth-child(2), .grid-peek[aria-expanded="true"] i:nth-child(3) { transform: rotate(-45deg); }
+    @media (prefers-reduced-motion: reduce) { .grid-peek, .grid-peek i { transition: none; } }
   </style>
 <!-- END: Custom Styles -->
 <meta content="mobile_tab" name="shell-type">
@@ -124,9 +141,9 @@
 </header>
 <!-- END: TopAppHeader -->
 <!-- Feed Body Content -->
-<main class="flex-1 px-3.5 pt-3 pb-24 space-y-3.5">
+<main class="flex-1 px-2.5 pt-3 pb-24 space-y-2.5">
 <!-- BEGIN: Search & Discover Widget -->
-<section class="bg-white rounded-2xl p-3 shadow-subtle border border-teal-100/70 space-y-2.5">
+<section class="rounded-2xl py-3 px-0 space-y-2.5">
 <div class="flex items-center gap-2">
 <!-- Search Input Container -->
 <div class="flex-1 flex items-center bg-slate-50 hover:bg-slate-100/80 rounded-xl px-3 py-2 transition border border-slate-100">
@@ -142,8 +159,8 @@
 </svg>
 </button>
 </div>
-<!-- Quick Filter Category Pills matching Feed Screen Quick Tags -->
-<div class="flex items-center gap-1.5 pt-1 overflow-x-auto no-scrollbar text-[11px] font-medium text-slate-600">
+<!-- Quick Filter Category Pills (hidden for now; remove the "hidden" class to show them again) -->
+<div class="hidden items-center gap-1.5 pt-1 overflow-x-auto no-scrollbar text-[11px] font-medium text-slate-600">
 <button class="px-3 py-1 rounded-full bg-teal-600 text-white font-semibold shadow-xs whitespace-nowrap transition">
         🌟 All
       </button>
@@ -166,8 +183,7 @@
 </section>
 <!-- END: Search & Discover Widget -->
 <!-- BEGIN: Quick-Jump 2x3 Bento Strip -->
-<section class="bg-white rounded-2xl p-3 shadow-subtle border border-teal-100/70" data-purpose="quick-access-b">
-<h2 class="text-sm font-extrabold text-slate-900 mb-2.5 px-0.5">Quick Access</h2>
+<section class="rounded-2xl py-3 px-0" data-purpose="quick-access-b">
 <div class="grid grid-cols-3 grid-rows-2 gap-2">
 <a class="col-span-2 row-span-2 relative overflow-hidden rounded-2xl p-3.5 bg-gradient-to-br from-teal-600 via-teal-700 to-[#06272e] text-white flex flex-col justify-between active:scale-[0.98] transition shadow-lg shadow-teal-700/20" href="#financial-and-schemes" data-jump="financial-and-schemes">
 <span class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10"></span>
@@ -180,13 +196,15 @@
 </div>
 </a>
 <!-- Loans tile: big rate number -->
-<a class="group relative overflow-hidden rounded-2xl p-2.5 bg-gradient-to-br from-amber-50 via-amber-100/70 to-orange-100 border border-amber-200/70 flex flex-col justify-between active:scale-95 hover:shadow-md hover:shadow-amber-500/10 transition" href="#financial-and-schemes" data-jump="financial-and-schemes">
-<span class="material-symbols-outlined absolute -right-3 -bottom-4 text-[64px] text-amber-500/10 group-hover:rotate-12 transition-transform duration-300">currency_rupee</span>
+<a class="group relative overflow-hidden rounded-2xl p-3 min-h-[92px] bg-gradient-to-br from-amber-50 via-amber-100/70 to-orange-100 border border-amber-200/70 flex flex-col justify-between active:scale-95 hover:shadow-md hover:shadow-amber-500/10 transition" href="#financial-and-schemes" data-jump="financial-and-schemes">
+<span class="material-symbols-outlined absolute -right-3 -bottom-5 text-[72px] text-amber-500/10 group-hover:rotate-12 transition-transform duration-300">currency_rupee</span>
+<div class="relative flex items-start justify-between">
+<p class="text-xl font-black text-amber-900 leading-none tracking-tight">8.5<span class="text-xs font-bold">%</span></p>
 <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md shadow-amber-500/30"><span class="material-symbols-outlined text-[16px]">currency_rupee</span></span>
+</div>
 <div class="relative">
-<p class="text-[9px] font-semibold text-amber-700/80 leading-none">from</p>
-<p class="text-lg font-black text-amber-900 leading-none tracking-tight">8.5<span class="text-[11px] font-bold">%</span></p>
-<p class="text-[10.5px] font-bold text-slate-800 leading-tight mt-0.5">Loans</p>
+<p class="text-[11px] font-bold text-slate-800 leading-tight">Loans</p>
+<p class="text-[9.5px] text-amber-700/90 font-medium leading-tight mt-0.5">Up to ₹50L</p>
 </div>
 </a>
 <!-- AI Tools tile: dark with sparkle NEW badge -->
@@ -230,7 +248,7 @@
 </div>
 </a>
 <!-- Events tile: live now -->
-<a class="group relative overflow-hidden rounded-2xl p-2.5 bg-gradient-to-br from-rose-500 to-pink-600 border border-rose-400/40 flex flex-col gap-2 active:scale-95 hover:shadow-md hover:shadow-rose-500/30 transition" href="#courses-events-news" data-jump="courses-events-news">
+<a class="group relative overflow-hidden rounded-2xl p-2.5 bg-gradient-to-br from-rose-500 to-pink-600 border border-rose-400/40 flex flex-col gap-2 active:scale-95 hover:shadow-md hover:shadow-rose-500/30 transition" href="#events" data-jump="events">
 <span class="absolute -right-5 -bottom-5 w-16 h-16 rounded-full bg-white/15"></span>
 <span class="absolute right-3 -top-4 w-8 h-8 rounded-full bg-white/10"></span>
 <span class="self-start flex items-center gap-1 text-[8.5px] font-black tracking-wider text-rose-600 bg-white px-1.5 py-1 rounded-full shadow-sm">
@@ -244,8 +262,17 @@
 </div>
 </section>
 <!-- END: Quick-Jump 2x3 Bento Strip -->
+<!-- BEGIN: Category toggle (arrow under the bento) -->
+<div class="flex items-center gap-2 -mt-1">
+<span class="flex-1 h-px" style="background: linear-gradient(to right, transparent, rgba(0,135,122,.3));"></span>
+<button aria-controls="category-panel" aria-expanded="false" aria-label="Show categories" class="grid-peek" id="category-toggle" type="button"><i></i><i></i><i></i><i></i></button>
+<span class="flex-1 h-px" style="background: linear-gradient(to left, transparent, rgba(0,135,122,.3));"></span>
+</div>
+<!-- Collapsible category panel (hidden by default) -->
+<div class="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out -mt-2.5" id="category-panel" inert>
+<div class="overflow-hidden">
 <!-- BEGIN: Category Icon Grid in Feed-style Card -->
-<section class="bg-white rounded-2xl p-3 shadow-subtle border border-teal-100/70" data-purpose="quick-categories">
+<section class="rounded-2xl py-3 px-0" data-purpose="quick-categories">
 <div class="grid grid-cols-4 gap-y-3 gap-x-2 text-center">
 <!-- Products -->
 <a class="flex flex-col items-center group cursor-pointer" href="javascript:void(0)">
@@ -306,6 +333,9 @@
 </div>
 </section>
 <!-- END: Category Icon Grid -->
+</div>
+</div>
+<!-- END: Category panel -->
 <!-- BEGIN: 3. Financial Tools & Govt Schemes (2-Card Row) -->
 <section data-purpose="financial-and-schemes">
 <div class="flex items-center justify-between mb-2 px-0.5">
@@ -361,9 +391,9 @@
 </section>
 <!-- END: Financial Tools & Govt Schemes -->
 <!-- BEGIN: In The Spotlight (Styled like Santosh Nair banner in Feed) -->
-<section class="bg-white rounded-2xl overflow-hidden border border-teal-100/70 shadow-subtle" data-purpose="spotlight-banner">
+<section class="py-3 px-0" data-purpose="spotlight-banner">
 <!-- Section Header with Feed-style Pill Bar -->
-<div class="flex items-center justify-between p-3 pb-2">
+<div class="flex items-center justify-between mb-2.5 px-0.5">
 <div class="flex items-center gap-1.5">
 <span class="w-1.5 h-3.5 bg-teal-600 rounded-full"></span>
 <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">In The Spotlight</h2>
@@ -376,7 +406,7 @@
 </a>
 </div>
 <!-- Visual Deep Teal Banner Card -->
-<div class="relative bg-gradient-to-r from-[#0a2f38] via-[#0d454f] to-[#125863] p-3.5 text-white overflow-hidden mx-3 mb-3 rounded-xl shadow-inner">
+<div class="relative bg-gradient-to-r from-[#0a2f38] via-[#0d454f] to-[#125863] p-3.5 text-white overflow-hidden rounded-xl shadow-inner">
 <div class="absolute -right-6 -bottom-8 w-36 h-36 bg-teal-400/20 rounded-full blur-2xl pointer-events-none"></div>
 <div class="flex items-center gap-3">
 <div class="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 border-2 border-teal-300/40 shadow-md bg-slate-800">
@@ -408,7 +438,7 @@
 </section>
 <!-- END: In The Spotlight -->
 <!-- BEGIN: Products for you (Horizontal Carousel with Feed Styling) -->
-<section class="bg-white rounded-2xl p-3 shadow-subtle border border-teal-100/70" data-purpose="products-reel">
+<section class="rounded-2xl py-3 px-0" data-purpose="products-reel">
 <div class="flex items-center justify-between mb-2.5 px-0.5">
 <div class="flex items-center gap-1.5">
 <span class="w-1.5 h-3.5 bg-teal-600 rounded-full"></span>
@@ -496,7 +526,7 @@
 </section>
 <!-- END: Products for you -->
 <!-- BEGIN: Services for you (Horizontal Carousel with Feed Styling) -->
-<section class="bg-white rounded-2xl p-3 shadow-subtle border border-teal-100/70" data-purpose="services-reel">
+<section class="rounded-2xl py-3 px-0" data-purpose="services-reel">
 <div class="flex items-center justify-between mb-2.5 px-0.5">
 <div class="flex items-center gap-1.5">
 <span class="w-1.5 h-3.5 bg-teal-600 rounded-full"></span>
@@ -684,12 +714,12 @@
 </article>
 </section>
 <!-- END: Latest Requirements -->
-<!-- BEGIN: 5. Courses, Events & Business News -->
-<section class="space-y-2.5" data-purpose="courses-events-news">
+<!-- BEGIN: Events -->
+<section class="space-y-2.5" data-purpose="events">
 <div class="flex items-center justify-between px-0.5">
 <div class="flex items-center gap-1.5">
 <span class="w-1.5 h-3.5 bg-teal-600 rounded-full"></span>
-<h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Events, Academy &amp; Pulse</h2>
+<h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Events</h2>
 </div>
 <a class="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-0.5" href="#">
         View All
@@ -720,6 +750,68 @@
       </button>
 </div>
 </article>
+<!-- Event Card 2 -->
+<article class="bg-white rounded-2xl border border-teal-100/80 shadow-subtle overflow-hidden flex items-stretch">
+<div class="w-16 bg-gradient-to-b from-teal-700 to-teal-900 text-white flex flex-col items-center justify-center p-2 border-r-2 border-dashed border-teal-200/70 flex-shrink-0">
+<span class="text-[10px] font-bold uppercase tracking-wider text-teal-200">Jun</span>
+<span class="text-lg font-extrabold leading-none mt-0.5">04</span>
+<span class="text-[9px] text-teal-200 mt-0.5">3 PM</span>
+</div>
+<div class="flex-1 p-3 flex items-center justify-between gap-2 min-w-0">
+<div class="min-w-0">
+<span class="inline-block text-[9px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">
+          Workshop
+        </span>
+<h4 class="text-xs font-bold text-slate-900 mt-1 truncate">
+          GST Filing Made Simple for MSMEs
+        </h4>
+<p class="text-[10px] text-slate-500 truncate mt-0.5">
+          Online • Zoom • 85+ Registered
+        </p>
+</div>
+<button class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-[11px] flex-shrink-0 transition active:scale-95" type="button">
+        Register
+      </button>
+</div>
+</article>
+<!-- Event Card 3 -->
+<article class="bg-white rounded-2xl border border-teal-100/80 shadow-subtle overflow-hidden flex items-stretch">
+<div class="w-16 bg-gradient-to-b from-teal-700 to-teal-900 text-white flex flex-col items-center justify-center p-2 border-r-2 border-dashed border-teal-200/70 flex-shrink-0">
+<span class="text-[10px] font-bold uppercase tracking-wider text-teal-200">Jun</span>
+<span class="text-lg font-extrabold leading-none mt-0.5">15</span>
+<span class="text-[9px] text-teal-200 mt-0.5">9 AM</span>
+</div>
+<div class="flex-1 p-3 flex items-center justify-between gap-2 min-w-0">
+<div class="min-w-0">
+<span class="inline-block text-[9px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+          Expo
+        </span>
+<h4 class="text-xs font-bold text-slate-900 mt-1 truncate">
+          Kerala Food &amp; Agri Business Expo
+        </h4>
+<p class="text-[10px] text-slate-500 truncate mt-0.5">
+          Adlux Convention Centre, Angamaly • 300+ Attending
+        </p>
+</div>
+<button class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-[11px] flex-shrink-0 transition active:scale-95" type="button">
+        Get Pass
+      </button>
+</div>
+</article>
+</section>
+<!-- END: Events -->
+<!-- BEGIN: Academy -->
+<section class="space-y-2.5" data-purpose="academy">
+<div class="flex items-center justify-between px-0.5">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-3.5 bg-teal-600 rounded-full"></span>
+<h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Academy</h2>
+</div>
+<a class="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-0.5" href="#">
+        View All
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</a>
+</div>
 <!-- Course Card with Module Count -->
 <article class="bg-white rounded-2xl p-3 border border-teal-100/80 shadow-subtle flex items-center justify-between gap-3">
 <div class="flex items-center gap-2.5 min-w-0">
@@ -741,6 +833,62 @@
       Start
     </button>
 </article>
+<!-- Course Card 2 -->
+<article class="bg-white rounded-2xl p-3 border border-teal-100/80 shadow-subtle flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 border border-teal-100 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[9px] font-bold uppercase tracking-wider text-teal-700">Academy Course</span>
+<span class="text-[9px] font-semibold text-slate-400">• 6 Modules</span>
+</div>
+<h4 class="text-xs font-bold text-slate-900 truncate mt-0.5">
+          Digital Marketing for Local Businesses
+        </h4>
+<p class="text-[10px] text-slate-500 truncate">3h 10m • Certificate Included</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-teal-50 text-teal-800 font-bold text-[11px] flex-shrink-0 transition active:scale-95" type="button">
+      Start
+    </button>
+</article>
+<!-- Course Card 3 -->
+<article class="bg-white rounded-2xl p-3 border border-teal-100/80 shadow-subtle flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 border border-teal-100 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[9px] font-bold uppercase tracking-wider text-teal-700">Academy Course</span>
+<span class="text-[9px] font-semibold text-slate-400">• 5 Modules</span>
+</div>
+<h4 class="text-xs font-bold text-slate-900 truncate mt-0.5">
+          Business Finance &amp; Loans for Startups
+        </h4>
+<p class="text-[10px] text-slate-500 truncate">2h 45m • Certificate Included</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-teal-50 text-teal-800 font-bold text-[11px] flex-shrink-0 transition active:scale-95" type="button">
+      Start
+    </button>
+</article>
+</section>
+<!-- END: Academy -->
+<!-- BEGIN: Business Pulse (hidden for now: remove the "hidden" class to show it again) -->
+<section class="hidden space-y-2.5" data-purpose="business-pulse">
+<div class="flex items-center justify-between px-0.5">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-3.5 bg-teal-600 rounded-full"></span>
+<h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Pulse</h2>
+</div>
+<a class="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-0.5" href="#">
+        View All
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</a>
+</div>
 <!-- Clean 2-Line Business News Strip -->
 <article class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-subtle flex items-start gap-2.5">
 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200/60 text-[9px] font-bold uppercase tracking-wider flex-shrink-0 mt-0.5">
@@ -754,9 +902,9 @@
 </div>
 </article>
 </section>
-<!-- END: Courses, Events & Business News -->
+<!-- END: Business Pulse -->
 <!-- BEGIN: Experts For You -->
-<section class="bg-white rounded-2xl p-3 shadow-subtle border border-teal-100/70" data-purpose="experts-reel">
+<section class="rounded-2xl py-3 px-0" data-purpose="experts-reel">
 <div class="flex items-center justify-between mb-2.5 px-0.5">
 <div class="flex items-center gap-1.5">
 <span class="w-1.5 h-3.5 bg-teal-600 rounded-full"></span>
@@ -769,7 +917,7 @@
 </div>
 <div class="flex gap-2.5 overflow-x-auto no-scrollbar py-0.5">
 <!-- Expert Card 1 -->
-<div class="w-40 flex-shrink-0 bg-slate-50/80 rounded-xl p-2.5 border border-slate-200/80 flex flex-col justify-between">
+<div class="w-40 flex-shrink-0 bg-white rounded-xl p-2.5 border border-slate-200/80 flex flex-col justify-between">
 <div>
 <div class="flex items-center gap-2">
 <img alt="CA Meera Nair" class="w-9 h-9 rounded-full object-cover ring-2 ring-teal-500/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTNIZgaF22Mo8UJ4hWdIJO5T6Wcj12T0vXtDxAF7JiabqgeEW6Si1T01y9mbhsBVWdmYzbRyEH36go3tls3EIvZL1j8Q1XMzBCqpHF2hQ7dRKpMWG-HQbW_xiEgLT02REucr1VUQdyaJyUZvVp76M0K9N_HY44xdy1mMfJZObbMMQCsgqtaWZF6PER6dAZAQPdJ4Osyb16-_uZ580dBO5nLYw9gDE_Tr7zlac1UaxfzQoowdHFfFds"/>
@@ -787,7 +935,7 @@
         </button>
 </div>
 <!-- Expert Card 2 -->
-<div class="w-40 flex-shrink-0 bg-slate-50/80 rounded-xl p-2.5 border border-slate-200/80 flex flex-col justify-between">
+<div class="w-40 flex-shrink-0 bg-white rounded-xl p-2.5 border border-slate-200/80 flex flex-col justify-between">
 <div>
 <div class="flex items-center gap-2">
 <img alt="Rahul Menon" class="w-9 h-9 rounded-full object-cover ring-2 ring-teal-500/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyfbvJskzneMSHpVr3ufnnhImX61tlQn6uOmkh-5zUCHQRYvk6O_Vo3VxuDoYhxCn37l09BgA295EUmq2u8H9b7-TIteKM6m7ojXiJ0kdirb9W8O4JPZeYitg4MzZNNiTScbQhdHqiIRjvKZE6LqRxqWqWmoxCVPsJFAGBG7Tp8WOOtOJmH5QRWZrDhxuGEkzh6NaXEuA-MbFhzfi73pUe-H-i7KHDzhyMvNbJxdh2KWxvHPg9KCDn"/>
@@ -805,7 +953,7 @@
         </button>
 </div>
 <!-- Expert Card 3 -->
-<div class="w-40 flex-shrink-0 bg-slate-50/80 rounded-xl p-2.5 border border-slate-200/80 flex flex-col justify-between">
+<div class="w-40 flex-shrink-0 bg-white rounded-xl p-2.5 border border-slate-200/80 flex flex-col justify-between">
 <div>
 <div class="flex items-center gap-2">
 <span class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0 ring-2 ring-indigo-500/30">FR</span>
@@ -826,7 +974,7 @@
 </section>
 <!-- END: Experts For You -->
 <!-- BEGIN: Clubs For You -->
-<section class="bg-white rounded-2xl p-3 shadow-subtle border border-teal-100/70" data-purpose="clubs-reel">
+<section class="rounded-2xl py-3 px-0" data-purpose="clubs-reel">
 <div class="flex items-center justify-between mb-2.5 px-0.5">
 <div class="flex items-center gap-1.5">
 <span class="w-1.5 h-3.5 bg-amber-500 rounded-full"></span>
@@ -1015,4 +1163,19 @@
     setTimeout(() => target.classList.remove('ring-2', 'ring-teal-400', 'ring-offset-2', 'ring-offset-[#f3f9f8]'), 1600);
   }));
 </script>
-</body></html>
+<script>
+  // Category filter columns: collapsed by default, toggled by the arrow under the bento.
+  (function () {
+    const btn = document.getElementById('category-toggle');
+    const panel = document.getElementById('category-panel');
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Hide categories' : 'Show categories');
+      panel.classList.toggle('grid-rows-[0fr]', !open);
+      panel.classList.toggle('grid-rows-[1fr]', open);
+      panel.classList.toggle('opacity-0', !open);
+      panel.toggleAttribute('inert', !open);
+    });
+  })();
+</script></body></html>
