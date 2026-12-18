@@ -60,25 +60,12 @@
     }
     body {
       -webkit-tap-highlight-color: transparent;
-      background-color: #f1f8f7;
+      background-color: #ffffff;
     }
-    /* Category toggle: 4 dots (grid hint) that fold into an X when open */
-    .grid-peek { position: relative; width: 34px; height: 34px; border-radius: 11px; border: 0; background: #e6f4f2; transition: transform .15s, border-radius .3s, background-color .3s; }
-    .grid-peek:active { transform: scale(.9); }
-    .grid-peek i { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 2px; background: #00877a; transition: all .35s cubic-bezier(.5,1.5,.4,1); }
-    .grid-peek i:nth-child(1) { transform: translate(-4px,-4px); }
-    .grid-peek i:nth-child(2) { transform: translate(4px,-4px); }
-    .grid-peek i:nth-child(3) { transform: translate(-4px,4px); }
-    .grid-peek i:nth-child(4) { transform: translate(4px,4px); }
-    .grid-peek[aria-expanded="false"]:hover i:nth-child(1) { transform: translate(-5px,-5px); }
-    .grid-peek[aria-expanded="false"]:hover i:nth-child(2) { transform: translate(5px,-5px); }
-    .grid-peek[aria-expanded="false"]:hover i:nth-child(3) { transform: translate(-5px,5px); }
-    .grid-peek[aria-expanded="false"]:hover i:nth-child(4) { transform: translate(5px,5px); }
-    .grid-peek[aria-expanded="true"] { border-radius: 50%; background: #00877a; }
-    .grid-peek[aria-expanded="true"] i { background: #fff; width: 14px; height: 2px; margin: -1px -7px; }
-    .grid-peek[aria-expanded="true"] i:nth-child(1), .grid-peek[aria-expanded="true"] i:nth-child(4) { transform: rotate(45deg); }
-    .grid-peek[aria-expanded="true"] i:nth-child(2), .grid-peek[aria-expanded="true"] i:nth-child(3) { transform: rotate(-45deg); }
-    @media (prefers-reduced-motion: reduce) { .grid-peek, .grid-peek i { transition: none; } }
+    /* Category toggle: divider down-arrow that flips up when open */
+    #category-toggle[aria-expanded="true"] { background-color: #00877a; border-color: #00877a; color: #ffffff; }
+    #category-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) { #category-toggle, #category-toggle svg { transition: none; } }
   </style>
 <!-- END: Custom Styles -->
 <meta content="mobile_tab" name="shell-type">
@@ -88,7 +75,7 @@
 </head>
 <body class="font-sans text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
 <!-- Mobile Screen Container Constraint -->
-<div class="max-w-md mx-auto min-h-[max(884px,100dvh)] bg-[#f3f9f8] shadow-2xl relative flex flex-col">
+<div class="max-w-md mx-auto min-h-[max(884px,100dvh)] bg-white shadow-2xl relative flex flex-col">
 <!-- BEGIN: TopAppHeader (Identical to Feed Screen) -->
 <header class="relative z-40 bg-white/95 backdrop-blur-md border-b border-teal-100/60 px-4 py-2.5 transition-all" data-purpose="primary-header">
 <div class="flex items-center justify-between gap-3">
@@ -143,7 +130,7 @@
 <!-- Feed Body Content -->
 <main class="flex-1 px-2.5 pt-3 pb-24 space-y-2.5">
 <!-- BEGIN: Search & Discover Widget -->
-<section class="rounded-2xl py-3 px-0 space-y-2.5">
+<section class="rounded-2xl py-0 px-0 space-y-2.5">
 <div class="flex items-center gap-2">
 <!-- Search Input Container -->
 <div class="flex-1 flex items-center bg-slate-50 hover:bg-slate-100/80 rounded-xl px-3 py-2 transition border border-slate-100">
@@ -183,7 +170,7 @@
 </section>
 <!-- END: Search & Discover Widget -->
 <!-- BEGIN: Quick-Jump 2x3 Bento Strip -->
-<section class="rounded-2xl py-3 px-0" data-purpose="quick-access-b">
+<section class="rounded-2xl pt-2.5 pb-3 px-0" data-purpose="quick-access-b">
 <div class="grid grid-cols-3 grid-rows-2 gap-2">
 <a class="col-span-2 row-span-2 relative overflow-hidden rounded-2xl p-3.5 bg-gradient-to-br from-teal-600 via-teal-700 to-[#06272e] text-white flex flex-col justify-between active:scale-[0.98] transition shadow-lg shadow-teal-700/20" href="#financial-and-schemes" data-jump="financial-and-schemes">
 <span class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10"></span>
@@ -234,21 +221,20 @@
 <p class="text-[9px] font-semibold text-indigo-700 leading-tight mt-0.5 flex items-center gap-0.5"><span class="material-symbols-outlined text-[10px]" style="font-variation-settings:'FILL' 1">star</span>4.8 avg</p>
 </div>
 </a>
-<!-- Clubs tile: member dots -->
-<a class="group relative overflow-hidden rounded-2xl p-2.5 bg-gradient-to-br from-emerald-50 to-teal-100/80 border border-emerald-200/60 flex flex-col gap-2 active:scale-95 hover:shadow-md hover:shadow-emerald-500/10 transition" href="#clubs-reel" data-jump="clubs-reel">
+<!-- Clubs tile: hero count + community badge -->
+<a class="group relative overflow-hidden rounded-2xl p-2.5 bg-gradient-to-br from-emerald-50 to-teal-100/80 border border-emerald-200/60 flex flex-col justify-between gap-2 active:scale-95 hover:shadow-md hover:shadow-emerald-500/10 transition" href="#clubs-reel" data-jump="clubs-reel">
 <span class="material-symbols-outlined absolute -right-3 -bottom-4 text-[60px] text-emerald-500/10 group-hover:rotate-6 transition-transform duration-300">groups</span>
-<div class="flex -space-x-1.5">
-<span class="w-7 h-7 rounded-full bg-gradient-to-br from-teal-500 to-teal-700 text-white flex items-center justify-center ring-2 ring-white"><span class="material-symbols-outlined text-[14px]">diversity_3</span></span>
-<span class="w-7 h-7 rounded-full bg-gradient-to-br from-rose-400 to-pink-600 text-white flex items-center justify-center ring-2 ring-white"><span class="material-symbols-outlined text-[14px]">groups_3</span></span>
-<span class="w-7 h-7 rounded-full bg-gradient-to-br from-cyan-500 to-sky-600 text-white flex items-center justify-center ring-2 ring-white"><span class="material-symbols-outlined text-[14px]">public</span></span>
+<div class="relative flex items-start justify-between gap-1">
+<p class="text-lg font-black text-emerald-950 leading-none tracking-tight whitespace-nowrap">18<span class="text-[10px] font-bold text-emerald-700 ml-0.5">clubs</span></p>
+<span class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/30 flex-shrink-0"><span class="material-symbols-outlined text-[16px]">diversity_3</span></span>
 </div>
 <div class="relative">
-<p class="text-[10.5px] font-bold text-slate-900 leading-tight">18 Clubs</p>
+<p class="text-[10.5px] font-bold text-slate-900 leading-tight">Business Clubs</p>
 <p class="text-[9px] font-semibold text-emerald-700 leading-tight mt-0.5">5k+ members</p>
 </div>
 </a>
 <!-- Events tile: live now -->
-<a class="group relative overflow-hidden rounded-2xl p-2.5 bg-gradient-to-br from-rose-500 to-pink-600 border border-rose-400/40 flex flex-col gap-2 active:scale-95 hover:shadow-md hover:shadow-rose-500/30 transition" href="#events" data-jump="events">
+<a class="group relative overflow-hidden rounded-2xl p-2.5 bg-gradient-to-br from-rose-500 to-pink-600 border border-rose-400/40 flex flex-col justify-between gap-2 active:scale-95 hover:shadow-md hover:shadow-rose-500/30 transition" href="#events" data-jump="events">
 <span class="absolute -right-5 -bottom-5 w-16 h-16 rounded-full bg-white/15"></span>
 <span class="absolute right-3 -top-4 w-8 h-8 rounded-full bg-white/10"></span>
 <span class="self-start flex items-center gap-1 text-[8.5px] font-black tracking-wider text-rose-600 bg-white px-1.5 py-1 rounded-full shadow-sm">
@@ -256,7 +242,7 @@
 </span>
 <div class="relative">
 <p class="text-[10.5px] font-bold text-white leading-tight">Events</p>
-<p class="text-[9px] font-medium text-rose-100 leading-tight mt-0.5">Today · 6 PM</p>
+<p class="text-[9px] font-medium text-rose-100 leading-tight mt-0.5">See what's on</p>
 </div>
 </a>
 </div>
@@ -265,7 +251,11 @@
 <!-- BEGIN: Category toggle (arrow under the bento) -->
 <div class="flex items-center gap-2 -mt-1">
 <span class="flex-1 h-px" style="background: linear-gradient(to right, transparent, rgba(0,135,122,.3));"></span>
-<button aria-controls="category-panel" aria-expanded="false" aria-label="Show categories" class="grid-peek" id="category-toggle" type="button"><i></i><i></i><i></i><i></i></button>
+<button aria-controls="category-panel" aria-expanded="false" aria-label="Show categories" class="w-8 h-8 rounded-full bg-[#e6f4f2] hover:bg-teal-100 text-[#00877a] border border-teal-200/70 flex items-center justify-center transition-all duration-300 active:scale-90" id="category-toggle" type="button">
+<svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+<path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
 <span class="flex-1 h-px" style="background: linear-gradient(to left, transparent, rgba(0,135,122,.3));"></span>
 </div>
 <!-- Collapsible category panel (hidden by default) -->
@@ -1159,8 +1149,8 @@
     e.preventDefault();
     const offset = 12;
     window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
-    target.classList.add('ring-2', 'ring-teal-400', 'ring-offset-2', 'ring-offset-[#f3f9f8]', 'transition-shadow');
-    setTimeout(() => target.classList.remove('ring-2', 'ring-teal-400', 'ring-offset-2', 'ring-offset-[#f3f9f8]'), 1600);
+    target.classList.add('ring-2', 'ring-teal-400', 'ring-offset-2', 'ring-offset-white', 'transition-shadow');
+    setTimeout(() => target.classList.remove('ring-2', 'ring-teal-400', 'ring-offset-2', 'ring-offset-white'), 1600);
   }));
 </script>
 <script>
